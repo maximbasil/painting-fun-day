@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Family Painting Fun Day – Registration</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background: #f9f4f6;
+            color: #333;
+        }
+        header {
+            background: #8b1e3f;
+            padding: 30px 20px;
+            text-align: center;
+            color: #fff;
+        }
+        h1 {
+            margin: 0;
+            font-size: 2rem;
+        }
+        .container {
+            max-width: 600px;
+            margin: 40px auto;
+            background: #fff;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 0 12px rgba(0,0,0,0.1);
+        }
+        label {
+            display: block;
+            margin-top: 20px;
+            font-weight: bold;
+        }
+        input, select, textarea {
+            width: 100%;
+            padding: 12px;
+            margin-top: 8px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            font-size: 1rem;
+        }
+        button {
+            width: 100%;
+            padding: 14px;
+            background: #8b1e3f;
+            color: #fff;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            margin-top: 25px;
+            cursor: pointer;
+        }
+        button:hover {
+            background: #a12b52;
+        }
+        footer {
+            text-align: center;
+            padding: 20px;
+            color: #666;
+        }
+        .success-message {
+            display: none;
+            background: #d4edda;
+            color: #155724;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>Family Painting Fun Day – Registration</h1>
+    <p>December 6th • Karen Village, Nairobi</p>
+</header>
+
+<div class="container">
+    <div id="success" class="success-message">
+        Thank you for registering! We have received your details.
+    </div>
+
+    <form id="eventForm">
+        <label>Full Name</label>
+        <input type="text" name="name" required />
+
+        <label>whatsapnumber</label>
+        <input type="text" name="whatsap" required />
+
+        <label>Email Address (optional)</label>
+        <input type="email" name="email" />
+
+        <label>How many people are you registering?</label>
+        <select name="quantity" required>
+            <option value="1">1</option>
+            <option value="2">2</option>
+            <option value="3">3</option>
+            <option value="4">4</option>
+            <option value="5+">5+</option>
+        </select>
+
+        <label>what activities are you excited to participate in</label>
+        <select name="activities" required>
+            <option value="Dancing on Canvas">Dancing on Canvas</option>
+            <option value="Painting the Beat">Painting the Beat</option>
+            <option value="Games & Piñata">Games & Piñata</option>
+            <option value="All Activities">All Activities</option>
+        </select>
+
+        <label>Are you registering kids?</label>
+        <select name="kids" required>
+            <option value="Yes">Yes</option>
+            <option value="No">No</option>
+        </select>
+
+        <label>How did you hear about the event?</label>
+        <input type="text" name="referral" />
+
+        <button type="submit">Submit Registration</button>
+    </form>
+</div>
+
+<footer>
+    &copy; 2024 Family Painting Fun Day – Karen Village
+</footer>
+
+<script>
+    document.getElementById("eventForm").addEventListener("submit", function(e) {
+        e.preventDefault();
+
+        // Show success message
+        document.getElementById("success").style.display = "block";
+
+        // Reset the form
+        document.getElementById("eventForm").reset();
+    });
+// WhatsApp + Email + Mpesa Integration
+
+        const phoneNumber = "254700328880"; // WhatsApp receiving number
+        const emailEndpoint = "https://formsubmit.co/basilbryson361@gmail.com"; // Replace with your email
+        const mpesaLink = "https://forms.gle/qw4rK2mrDqBNo8C3A"; // 
+
+        document.getElementById("eventForm").addEventListener("submit", async function(e) {
+            e.preventDefault();
+
+            const formData = new FormData(this);
+            const data = Object.fromEntries(formData.entries());
+
+            // ---------------- EMAIL NOTIFICATION ----------------
+            fetch(emailEndpoint, {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify(data)
+            }).catch(err => console.log("Email error", err));
+
+            // ---------------- WHATSAPP NOTIFICATION ----------------
+            const message = `Family painting Day:%0A%0AName: ${data.name}%0APhone: ${data.phone}%0AEmail: ${data.email}%0APeople: ${data.quantity}%0AActivity: ${data.activities}%0AKids: ${data.kids}%0AReferral: ${data.referral}`;
+
+            window.open(`https://wa.me/${0700328880}?text=${message}`, "_blank");
+
+            // ---------------- MPESA PAYMENT FLOW ----------------
+            setTimeout(() => {
+                window.open(mpesaLink, "_blank");
+            }, 1500);
+
+            // Success message
+            document.getElementById("success").style.display = "block";
+            document.getElementById("eventForm").reset();
+        });
+</script>
+
+</body>
+</html>
